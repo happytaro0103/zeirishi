@@ -5,7 +5,7 @@
 
 ## このページ
 - 住所：https://happytaro0103.github.io/zeirishi/ 。学習アプリ（科目ごと）への入口。中身は `index.html` の1つだけ。
-- 検索に出さない（`noindex`）。Games（https://happytaro0103.github.io/ ）の一覧にも載せない。広告も載せない。日本語だけ。
+- 検索に出さない（`noindex`）。広告も載せない。日本語だけ。親ページのトップ（全アプリへの入口「happytaro0103」、https://happytaro0103.github.io/ ）の日本語のページに、入口として載っている（2026年12月から）。題名や説明を変えたら、親ページの `tools/legal_content.py` の HOME の `tax` も直す。
 - 科目へのリンクだけを置く。作業用と公開用には分けず、main がそのまま公開される（GitHub Pages、main の / ）。
 - 各科目のアプリは、ホームの上段の「税理士試験 / （科目名）」から、ここへ戻れる。
 

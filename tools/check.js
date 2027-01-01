@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..'), out = process.argv[2], bad = [], must =
     p.on('pageerror', e => bad.push(t + ' ' + e.message)); p.on('console', m => { if(m.type() === 'error') bad.push(t + ' ' + m.text()); });
     await p.addInitScript(s => { localStorage.setItem('bjTextScale', s); }, size); await p.goto(url);
     const r = await p.evaluate(() => { const m = document.querySelector('main'), s = getComputedStyle(m); return { over: Math.max(m.scrollWidth - m.clientWidth, document.documentElement.scrollWidth - innerWidth), fade: /gradient/.test(s.maskImage || s.webkitMaskImage), font: parseFloat(getComputedStyle(document.documentElement).fontSize), robots: (document.querySelector('meta[name=robots]') || {}).content, low: [...document.querySelectorAll('.list>*')].some(e => e.offsetHeight < 60), links: [...document.querySelectorAll('.list a')].map(a => a.getAttribute('href')) }; });
-    must(r.over <= 0, t + ' はみ出し'); must(r.fade, t + ' 上下のにじみがない'); must(r.font === 16 * size, t + ' 文字の大きさ'); must(/noindex/.test(r.robots), 'noindex がない'); must(!r.low, t + ' 押す所が小さい'); must(r.links.length && r.links.every(x => /^\/[a-z]+\/$/.test(x)), 'リンクの形: ' + r.links);
+    must(r.over <= 0, t + ' はみ出し'); must(r.fade, t + ' 上下のにじみがない'); must(r.font === 16 * size, t + ' 文字の大きさ'); must(/noindex/.test(r.robots), 'noindex がない'); must(!r.low, t + ' 押す所が小さい'); must(r.links.length && r.links.every(x => /^\/[a-z]+\/\?i=1$/.test(x)), 'リンクの形: ' + r.links);
     if(out) await p.screenshot({ path: path.join(out, `${++n}.png`) }); await c.close();
   }
   await b.close(); srv.close(); console.log(bad.length ? '問題:\n- ' + [...new Set(bad)].join('\n- ') : '問題なし（4サイズ×明暗×文字2つ）'); process.exitCode = bad.length ? 1 : 0;
